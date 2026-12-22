@@ -1,0 +1,162 @@
+﻿<Window x:Class="Lab6_SentenceBuilder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="Построитель предложений — WPF, вариант Б"
+        Height="650" Width="1050"
+        Background="#FFF8F0"
+        Foreground="#2D2D2D"
+        FontFamily="Segoe UI"
+        FontSize="14"
+        Loaded="Window_Loaded">
+
+    <DockPanel Margin="12" LastChildFill="True">
+
+        <Border DockPanel.Dock="Top" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Построитель предложений"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="#8B4513"/>
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom"
+                Margin="0,10,0,0"
+                Padding="8"
+                Background="#F0FFF0"
+                BorderBrush="#9ACD9A"
+                BorderThickness="1"
+                CornerRadius="4">
+            <Expander Header="Построенное предложение (Label + Expander)"
+                      IsExpanded="True">
+                <Label x:Name="labelResult"
+                       Content=""
+                       FontSize="16"
+                       Foreground="#1E4D2B"
+                       Background="Transparent"
+                       Padding="8"
+                       HorizontalContentAlignment="Stretch"/>
+            </Expander>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom"
+                Margin="0,10,0,0"
+                Padding="8"
+                Background="#FAFAFA"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1"
+                CornerRadius="4">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+                <Button Content="Построить предложение"
+                        Click="ButtonBuild_Click"
+                        Padding="12,6"
+                        Margin="0,0,10,0"/>
+
+                <CheckBox x:Name="checkBoxUppercase"
+                          Content="Все буквы предложения заглавными"
+                          VerticalAlignment="Center"
+                          Margin="0,0,10,0"/>
+
+                <Button Content="Очистить"
+                        Click="ButtonClear_Click"
+                        Padding="12,6"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Margin="0,10,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="300"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0"
+                      Header="Предлог — ComboBox"
+                      Margin="0,0,10,0">
+                <StackPanel>
+
+                    <ComboBox x:Name="comboBoxPreposition"
+                              IsEditable="True"
+                              IsTextSearchEnabled="True"
+                              SelectionChanged="ComboBoxPreposition_SelectionChanged">
+                        <sys:String>На</sys:String>
+                        <sys:String>В</sys:String>
+                        <sys:String>При</sys:String>
+                        <sys:String>О</sys:String>
+                    </ComboBox>
+
+                    <TextBlock Margin="0,8,0,0" Foreground="#555555">
+                        <Run Text="Текущий предлог: "/>
+                        <Run Text="{Binding ElementName=comboBoxPreposition, Path=Text, Mode=OneWay}"/>
+                    </TextBlock>
+
+                    <TextBlock Text="Значение для добавления / изменения:"
+                               Margin="0,10,0,0"
+                               Foreground="#555555"/>
+
+                    <TextBox x:Name="textBoxPreposition"
+                             Margin="0,4,0,0"
+                             PreviewKeyDown="TextBox_PreviewKeyDown"/>
+
+                    <Button x:Name="buttonAddPreposition"
+                            Click="ButtonAddPreposition_Click"
+                            Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Добавить"
+                                   Padding="0"
+                                   Background="Transparent"
+                                   Foreground="#006400"/>
+                            <Label Content="предлог"
+                                   Padding="0"
+                                   Margin="4,0,0,0"
+                                   Background="Transparent"
+                                   Foreground="#006400"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Content="Изменить выбранный предлог"
+                            Click="ButtonChangePreposition_Click"
+                            Margin="0,6,0,0"/>
+
+                    <Button Content="Удалить выбранный предлог"
+                            Click="ButtonDeletePreposition_Click"
+                            Margin="0,6,0,0"/>
+
+                    <TextBlock x:Name="textBlockStatus"
+                               Margin="0,10,0,0"
+                               Foreground="#8B0000"
+                               TextWrapping="Wrap"
+                               Text="Готово"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1"
+                      Header="Прилагательное — ListBox"
+                      Margin="0,0,10,0">
+                <ListBox x:Name="listBoxAdjective"
+                         SelectionMode="Single"
+                         Height="260"/>
+            </GroupBox>
+
+            <GroupBox Grid.Column="2"
+                      Header="Существительное — GroupBox">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="stackPanelNoun">
+                        <RadioButton Content="натюрморт" IsChecked="True" Margin="0,2"/>
+                        <RadioButton Content="эскиз"     Margin="0,2"/>
+                        <RadioButton Content="портрет"   Margin="0,2"/>
+                        <RadioButton Content="пейзаж"    Margin="0,2"/>
+                        <RadioButton Content="рисунок"   Margin="0,2"/>
+                        <RadioButton Content="натюрморте" Margin="0,2"/>
+                        <RadioButton Content="эскизе"    Margin="0,2"/>
+                        <RadioButton Content="портрете"  Margin="0,2"/>
+                        <RadioButton Content="пейзаже"   Margin="0,2"/>
+                        <RadioButton Content="рисунке"   Margin="0,2"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
